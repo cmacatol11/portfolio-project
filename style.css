@@ -1,0 +1,349 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    display: flex;
+    min-height: 100vh; /* Changed height to min-height */
+}
+.sidebar {
+    width: 260px;
+    border-right: 2px solid #000;
+    padding: 40px 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* NEW: Style for the new top container */
+.sidebar-top {
+    /* You can add padding here if you want, but the main sidebar padding is enough */
+}
+
+.logo {
+    font-size: 26px;
+    letter-spacing: 2px;
+    margin: 0; /* Remove default margin from h1 */
+}
+
+.nav {
+    list-style: none;
+    padding: 0;
+    margin-top: 15px; 
+}
+
+/* --- START OF NAVIGATION LINK STYLES --- */
+
+/* Style for the list item */
+.nav li {
+    /* No padding needed here anymore */
+}
+
+/* Style for the link itself */
+.nav li a {
+    display: block; /* Makes the whole area clickable, not just the text */
+    padding: 12px 0;
+    text-decoration: none; /* Removes the underline from links */
+    color: #000; /* Sets the link color to black */
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* Style for the link when you hover over it */
+.nav li a:hover {
+    color: #555; /* Optional: turns dark grey on hover */
+}
+
+/* Style for the link of the page you are currently on */
+.nav li a.active-link {
+    color: #FFD700;
+    font-weight: bold;
+}
+
+/* --- END OF NAVIGATION LINK STYLES --- */
+
+/* ICONS */
+.icons span {
+    margin-right: 8px;
+}
+
+/* RIGHT SIDE CONTENT */
+.main-content {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+}
+
+.profile {
+    width: 280px;
+    height: 330px;
+    object-fit: cover;
+    border: 4px solid #000;
+    padding: 10px;
+}
+
+.text-container {
+    display: flex;
+    flex-direction: column;
+}
+
+/* NEW: A class for full-width text content on other pages */
+.text-container-full {
+    max-width: 800px; /* Adjust this value as needed */
+}
+
+.title {
+    font-size: 48px;
+    font-weight: bold;
+    line-height: 1.1;
+}
+
+.description {
+    margin-top: 15px;
+    max-width: 400px;
+    color: #444;
+    font-size: 18px;
+}
+
+/*.signature {
+    margin-top: 20px;
+    font-family: 'Brush Script MT', cursive;
+    font-size: 26px;
+}
+
+/*about page basi malimot ko*/
+
+.about-page.main-content{
+    justify-content: flex-start;
+    padding-left: 80px;
+}
+
+.about-photo {
+    width: 250px;
+    object-fit: cover;
+    border: 4px solid #000;
+    margin-right: 50px;
+}
+
+
+/* PROJECTS HTML STUFF */
+
+.projects-container {
+    display: flex;
+    flex-direction: column;
+    gap: 40px; /* Space between the title and the cards */
+}
+
+.project-card {
+    display: flex;
+    align-items: flex-start; /* Aligns items to the top, which looks cleaner */
+    gap: 30px; /* Space between the media and text */
+    padding: 20px;
+    border: 2px solid #000;
+    background-color: #fff;
+    max-width: 900px; /* Increased max-width to fit more content */
+}
+
+
+.project-media {
+    display: flex;
+    flex-direction: column; /* This stacks the image and video vertically */
+    gap: 10px; /* The space between the image and video */
+    flex-shrink: 0; /
+}
+
+
+.project-media img {
+    width: 250px; 
+    height: 200px;
+    object-fit: cover;
+    border: 2px solid #000;
+}
+
+
+.project-media video {
+    width: 250px; 
+    height: 200px; 
+    object-fit: cover;
+    border: 2px solid #000;
+}
+
+
+.project-card > img:not(.project-media img) {
+    width: 280px;
+    height: 330px;
+    object-fit: cover;
+    border: 4px solid #000;
+    padding: 10px;
+    flex-shrink: 0;
+}
+
+.project-info h3 {
+    font-size: 24px;
+    margin: 0 0 10px 0;
+}
+
+.project-info p {
+    margin: 0;
+    color: #444;
+    font-size: 16px;
+}
+
+.project-info p {
+    margin-bottom: 1.2em; 
+    line-height: 1.6; 
+}
+
+
+.project-info h3 {
+    margin-bottom: 1em;
+}
+
+.projects-page.main-content {
+    align-items: flex-start;
+    justify-content: center;
+    padding: 40px;
+}
+
+/* for galleryhtml
+
+/* Gallery Page Styles */
+.gallery-page.main-content {
+    align-items: flex-start;
+    justify-content: center;
+    padding: 40px;
+    overflow-y: auto;
+}
+
+.gallery-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
+.gallery-item {
+    overflow: hidden;
+    border: 2px solid #000;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.gallery-item:hover {
+    transform: scale(1.03);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+}
+
+.modal-content {
+    margin: auto;
+    display: block;
+    width: 80%;
+    max-width: 700px;
+    max-height: 80%;
+    object-fit: contain;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+#caption {
+    margin: auto;
+    display: block;
+    width: 80%;
+    max-width: 700px;
+    text-align: center;
+    color: #ccc;
+    padding: 10px 0;
+    height: 30px;
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.close {
+    position: absolute;
+    top: 15px;
+    right: 35px;
+    color: #f1f1f1;
+    font-size: 40px;
+    font-weight: bold;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.close:hover {
+    color: #bbb;
+}
+
+/* Media query for smaller screens */
+@media only screen and (max-width: 700px) {
+    .modal-content {
+        width: 100%;
+    }
+}
+
+
+/*background color stuff
+
+
+
+/* Home Page */
+body.home-page .main-content {
+    background-color: #f5eabc /* A light orange (FloralWhite) */
+}
+
+/* About Page */
+body.about-page .main-content {
+    background-color: #f5eabc; /* A warm light orange (FloralWhite) */
+    justify-content: flex-start;
+    padding-left: 80px;
+}
+
+/* Projects Page */
+body.projects-page .main-content {
+    background-color: #f0fff0;/* A light grey (WhiteSmoke) */
+    align-items: flex-start;
+    justify-content: center;
+    padding: 40px;
+}
+
+/* Gallery Page */
+body.gallery-page .main-content {
+    background-color: #f0fff0; /* A light green (Honeydew) */
+    align-items: flex-start;
+    justify-content: center;
+    padding: 40px;
+    overflow-y: auto;
+}

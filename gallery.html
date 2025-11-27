@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title> Art Gallery | Macatol Portfolio </title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+<body class="gallery-page">
+<div class="container">
+
+    <div class="sidebar">
+        <div class="sidebar-top">
+            <h1 class="logo"> Cathy Macs </h1>
+
+            <ul class="nav">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html"> About Me</a></li>
+                <li><a href="projects.html"> Projects </a> </li>
+                <li><a href="gallery.html" class="active-link">Art Gallery</a></li>
+            </ul>
+        </div>
+
+      <div class="icons">
+            <span>■</span>
+            <span>■</span>
+            <span>■</span>
+            <span>■</span>
+        </div>
+    </div>
+
+    <div class="main-content gallery-page">
+        <div class="gallery-container">
+            <h2 class="title"> ART GALLERY </h2>
+            
+            <div class="gallery-grid">
+                <!-- Gallery Item 1 -->
+                <div class="gallery-item">
+                    <img src="images/bloodyqueen.jpg" alt="Artwork 1" onclick="openModal(this)">
+                </div>
+                
+                <!-- Gallery Item 2 -->
+                <div class="gallery-item">
+                    <img src="images/sev.jpg" alt="Artwork 2" onclick="openModal(this)">
+                </div>
+                
+                <!-- Gallery Item 3 -->
+                <div class="gallery-item">
+                    <img src="images/ophe.jpg" alt="Artwork 3" onclick="openModal(this)">
+                </div>
+                
+                <!-- Gallery Item 4 -->
+                <div class="gallery-item">
+                    <img src="images/sona.jpg" alt="Artwork 4" onclick="openModal(this)">
+                </div>
+                
+                <!-- Gallery Item 5 -->
+                <div class="gallery-item">
+                    <img src="images/jesus.jpg" alt="Artwork 5" onclick="openModal(this)">
+                </div>
+                
+                <!-- Gallery Item 6 -->
+                <div class="gallery-item">
+                    <img src="images/sky.jpg" alt="Artwork 6" onclick="openModal(this)">
+                </div>
+                
+                <!-- Gallery Item 7 -->
+                <div class="gallery-item">
+                    <img src="images/mettaton.jpg" alt="Artwork 7" onclick="openModal(this)">
+                </div>
+                
+                <!-- Gallery Item 8 -->
+                <div class="gallery-item">
+                    <img src="images/nightingale.jpg" alt="Artwork 8" onclick="openModal(this)">
+                </div>
+                
+                <div class="gallery-item">
+                 <img src="images/barbara.jpg" alt="Artwork 9" onclick="openModal(this)">
+                    </div>
+
+                <div class="gallery-item">
+                 <img src="images/rowan.jpg" alt="Artwork 10" onclick="openModal(this)">
+                    </div>
+
+                 <div class="gallery-item">
+                 <img src="images/lapulapu.jpg" alt="Artwork 11" onclick="openModal(this)">
+                    </div>
+                
+
+                    <div class="gallery-item">
+                 <img src="images/val.jpg" alt="Artwork 12" onclick="openModal(this)">
+                    </div>
+                
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal for viewing images -->
+<div id="imageModal" class="modal">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <img class="modal-content" id="modalImage">
+    <div id="caption"></div>
+</div>
+
+<script>
+    // Modal functionality
+    function openModal(img) {
+        const modal = document.getElementById("imageModal");
+        const modalImg = document.getElementById("modalImage");
+        const caption = document.getElementById("caption");
+        
+        modal.style.display = "block";
+        modalImg.src = img.src;
+        caption.innerHTML = img.alt;
+    }
+    
+    function closeModal() {
+        document.getElementById("imageModal").style.display = "none";
+    }
+    
+    // Close modal when clicking outside the image
+    window.onclick = function(event) {
+        const modal = document.getElementById("imageModal");
+        if (event.target == modal) {
+            modal.style.display = "none";
+        }
+    }
+</script>
+
+</body>
+</html>
